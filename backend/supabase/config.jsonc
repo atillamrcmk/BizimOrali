@@ -1,0 +1,65 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Yerel geliştirme yapılandırması. Supabase CLI 3.x, eski config.toml yerine bu biçimi üretir.
+  "project_id": "bizimorali",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000,
+    // Yeni tablo ve fonksiyonlar açık GRANT olmadan API'ye açılmaz.
+    "auto_expose_new_tables": false
+  },
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    // Seed yalnızca yerel `db reset` / ilk `start` sırasında çalışır.
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": true, "port": 54323, "api_url": "http://127.0.0.1" },
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "2MiB",
+    "s3_protocol": { "enabled": false },
+    "vector": { "enabled": false }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "com.bizimorali.app://auth-callback",
+    "additional_redirect_urls": ["com.bizimorali.app://auth-callback"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "password_requirements": "letters_digits",
+    "rate_limit": { "sign_in_sign_ups": 200, "email_sent": 30 },
+    "email": {
+      "enabled": true,
+      // Yerelde kapalı; canlı projede açılmalıdır (bkz. docs/SUPABASE_SETUP.md).
+      "enable_confirmations": false,
+      "double_confirm_changes": true,
+      "max_frequency": "1s",
+      "template": {
+        "confirmation": { "subject": "Hesabını doğrula", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Şifreni yenile", "content_path": "./supabase/templates/recovery.html" },
+        "email_change": { "subject": "Yeni e-posta adresini doğrula", "content_path": "./supabase/templates/email_change.html" }
+      }
+    },
+    "sms": { "enabled": false }
+    // Google girişi için docs/SUPABASE_SETUP.md bölüm 12'deki "external.google" bloğu eklenir.
+  },
+  "edge_runtime": { "enabled": true, "policy": "oneshot", "deno_version": 2 },
+  "functions": {
+    "validate-image": { "verify_jwt": true },
+    "delete-account": { "verify_jwt": true },
+    // Kullanıcı oturumuyla değil CLEANUP_SECRET başlığıyla korunur.
+    "cleanup-orphans": { "verify_jwt": false }
+  },
+  "analytics": { "enabled": false }
+}

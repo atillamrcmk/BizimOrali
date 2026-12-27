@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Yerel Supabase http üzerinden çalışır; şifresiz trafik yalnızca debug derlemesinde açıktır. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "business_details",
+  "description": "get_business_details cevabı. Yayında olmayan işletmede null döner.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "slug",
+    "category_id",
+    "category_name",
+    "category_icon",
+    "category_color",
+    "hometown_city_name",
+    "hometown_district_name",
+    "city_name",
+    "district_name",
+    "neighborhood",
+    "latitude",
+    "longitude",
+    "average_rating",
+    "review_count",
+    "is_verified",
+    "is_synthetic",
+    "cover_image_path",
+    "logo_path",
+    "is_open",
+    "distance_meters",
+    "description",
+    "address",
+    "phone",
+    "whatsapp",
+    "website",
+    "instagram",
+    "is_member",
+    "created_at",
+    "city_id",
+    "district_id",
+    "services",
+    "working_hours",
+    "campaigns",
+    "images"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "category_icon": {
+      "type": "string"
+    },
+    "category_color": {
+      "type": "string"
+    },
+    "hometown_city_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hometown_district_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "city_name": {
+      "type": "string"
+    },
+    "district_name": {
+      "type": "string"
+    },
+    "neighborhood": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "average_rating": {
+      "type": "number"
+    },
+    "review_count": {
+      "type": "integer"
+    },
+    "is_verified": {
+      "type": "boolean"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "cover_image_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "logo_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_open": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "distance_meters": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "whatsapp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "website": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instagram": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_member": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "city_id": {
+      "type": "integer"
+    },
+    "district_id": {
+      "type": "integer"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price_from",
+          "price_to",
+          "currency"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_from": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_to": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "working_hours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day_of_week",
+          "open_time",
+          "close_time",
+          "is_closed",
+          "is_open_24_hours"
+        ],
+        "properties": {
+          "day_of_week": {
+            "type": "integer"
+          },
+          "open_time": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "close_time": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_closed": {
+            "type": "boolean"
+          },
+          "is_open_24_hours": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "campaigns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "discount_percentage",
+          "starts_at",
+          "ends_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discount_percentage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "starts_at": {
+            "type": "string"
+          },
+          "ends_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "images": {
+      "type": "array"
+    }
+  }
+}

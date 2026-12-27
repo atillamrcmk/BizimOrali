@@ -1,0 +1,11 @@
+{
+  "APP_ENV": "development",
+  "APP_MODE": "connected",
+  "SUPABASE_URL": "http://10.0.2.2:54321",
+  "SUPABASE_PUBLISHABLE_KEY": "yerel-publishable-anahtar",
+  "MAP_PROVIDER": "maplibre",
+  "MAP_STYLE_URL": "https://tiles.openfreemap.org/styles/liberty",
+  "GOOGLE_AUTH_ENABLED": "false",
+  "PRIVACY_POLICY_URL": "",
+  "TERMS_URL": ""
+}

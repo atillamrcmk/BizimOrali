@@ -1,0 +1,7 @@
+* text=auto
+# WSL icinde calisir; CRLF bash betigini bozar
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.ttf binary
+*.jar binary

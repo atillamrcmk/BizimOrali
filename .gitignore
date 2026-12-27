@@ -1,0 +1,20 @@
+# Sırlar
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+frontend/mobile/config/*.json
+!frontend/mobile/config/*.example.json
+
+# Supabase
+backend/supabase/.temp/
+backend/supabase/.branches/
+
+# Araç çıktıları
+node_modules/
+.DS_Store
+.idea/
+*.iml
+artifacts/

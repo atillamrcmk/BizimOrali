@@ -1,0 +1,6 @@
+{
+  "APP_ENV": "development",
+  "APP_MODE": "demo",
+  "MAP_PROVIDER": "maplibre",
+  "MAP_STYLE_URL": "https://tiles.openfreemap.org/styles/liberty"
+}
